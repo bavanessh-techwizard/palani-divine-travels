@@ -1,0 +1,2643 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+  <meta charset="UTF-8">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Luxury Divine Packages</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+    }
+
+    body{
+
+      font-family:'Poppins',sans-serif;
+
+      min-height:100vh;
+
+      overflow-x:hidden;
+
+      position:relative;
+
+      background:black;
+    }
+
+    /* ================= BACKGROUND VIDEO ================= */
+
+    .bg-video{
+
+      position:fixed;
+
+      top:0;
+      left:0;
+
+      width:100%;
+      height:100%;
+
+      object-fit:cover;
+
+      z-index:-2;
+    }
+
+    /* ================= DARK OVERLAY ================= */
+
+    .overlay{
+
+      position:fixed;
+
+      top:0;
+      left:0;
+
+      width:100%;
+      height:100%;
+
+      background:
+      linear-gradient(
+        rgba(0,0,0,0.72),
+        rgba(0,0,0,0.78)
+      );
+
+      z-index:-1;
+    }
+
+    /* ================= NAVBAR ================= */
+
+    .navbar{
+
+      width:100%;
+
+      padding:25px 70px;
+
+      display:flex;
+
+      justify-content:space-between;
+
+      align-items:center;
+
+      position:fixed;
+
+      top:0;
+
+      z-index:999;
+    }
+
+    .logo{
+
+      color:white;
+
+      font-size:34px;
+
+      font-weight:700;
+
+      letter-spacing:1px;
+
+      text-shadow:
+      0 5px 15px rgba(0,0,0,0.5);
+    }
+
+    .nav-btn{
+
+      padding:14px 30px;
+
+      border:none;
+
+      border-radius:50px;
+
+      background:
+      linear-gradient(
+        135deg,
+        #ff7b00,
+        #ff0055
+      );
+
+      color:white;
+
+      font-size:16px;
+
+      font-weight:600;
+
+      cursor:pointer;
+
+      transition:0.4s;
+
+      box-shadow:
+      0 10px 30px rgba(255,0,85,0.35);
+    }
+
+    .nav-btn:hover{
+
+      transform:
+      translateY(-4px);
+
+      box-shadow:
+      0 18px 40px rgba(255,0,85,0.55);
+    }
+
+    /* ================= HERO ================= */
+
+    .top-section{
+
+      padding-top:150px;
+
+      text-align:center;
+
+      color:white;
+    }
+
+    .top-section h1{
+
+      font-size:72px;
+
+      font-weight:700;
+
+      margin-bottom:20px;
+
+      text-shadow:
+      0 8px 20px rgba(0,0,0,0.5);
+    }
+
+    .top-section p{
+
+      font-size:24px;
+
+      color:#f1f1f1;
+
+      margin-bottom:70px;
+    }
+
+    /* ================= PACKAGE GRID ================= */
+
+    .packages{
+
+      width:90%;
+
+      max-width:1450px;
+
+      margin:auto;
+
+      padding-bottom:100px;
+
+      display:grid;
+
+      grid-template-columns:
+      repeat(auto-fit,minmax(320px,1fr));
+
+      gap:40px;
+    }
+
+    /* ================= CARD ================= */
+
+    .card{
+
+      position:relative;
+
+      height:500px;
+
+      border-radius:35px;
+
+      overflow:hidden;
+
+      cursor:pointer;
+
+      transition:0.5s;
+
+      background:black;
+
+      box-shadow:
+      0 20px 50px rgba(0,0,0,0.35);
+    }
+
+    .card:hover{
+
+      transform:
+      translateY(-12px)
+      scale(1.03);
+    }
+
+    /* ================= CARD VIDEO ================= */
+
+    .card-video{
+
+      width:100%;
+
+      height:100%;
+
+      object-fit:cover;
+
+      transform:scale(0.88);
+
+      transition:0.6s;
+    }
+
+    .card:hover .card-video{
+
+      transform:scale(0.95);
+    }
+
+    /* ================= CARD OVERLAY ================= */
+
+    .card::after{
+
+      content:"";
+
+      position:absolute;
+
+      top:0;
+      left:0;
+
+      width:100%;
+      height:100%;
+
+      background:
+      linear-gradient(
+        transparent,
+        rgba(0,0,0,0.94)
+      );
+    }
+
+    /* ================= CONTENT ================= */
+
+    .card-content{
+
+      position:absolute;
+
+      bottom:0;
+
+      width:100%;
+
+      padding:35px;
+
+      z-index:2;
+    }
+
+    .card-content h2{
+
+      color:white;
+
+      font-size:34px;
+
+      margin-bottom:14px;
+    }
+
+    .card-content p{
+
+      color:#ddd;
+
+      font-size:16px;
+
+      line-height:1.7;
+
+      margin-bottom:28px;
+    }
+
+    /* ================= BUTTON ================= */
+
+    .view-btn{
+
+      position:relative;
+
+      padding:16px 34px;
+
+      border:none;
+
+      border-radius:60px;
+
+      background:
+      rgba(255,255,255,0.12);
+
+      backdrop-filter:blur(10px);
+
+      border:
+      1px solid rgba(255,255,255,0.2);
+
+      color:white;
+
+      font-size:16px;
+
+      font-weight:600;
+
+      letter-spacing:1px;
+
+      cursor:pointer;
+
+      overflow:hidden;
+
+      transition:0.4s;
+    }
+
+    .view-btn::before{
+
+      content:"";
+
+      position:absolute;
+
+      top:0;
+      left:-100%;
+
+      width:100%;
+      height:100%;
+
+      background:
+      linear-gradient(
+        120deg,
+        transparent,
+        rgba(255,255,255,0.35),
+        transparent
+      );
+
+      transition:0.7s;
+    }
+
+    .view-btn:hover::before{
+
+      left:100%;
+    }
+
+    .view-btn:hover{
+
+      background:
+      linear-gradient(
+        135deg,
+        #ff7b00,
+        #ff0055
+      );
+
+      transform:
+      translateY(-4px);
+
+      box-shadow:
+      0 15px 35px rgba(255,0,85,0.45);
+    }
+
+    /* ================= RESPONSIVE ================= */
+
+    @media(max-width:768px){
+
+      .navbar{
+
+        padding:20px;
+      }
+
+      .top-section h1{
+
+        font-size:42px;
+      }
+
+      .top-section p{
+
+        font-size:18px;
+      }
+
+      .card{
+
+        height:430px;
+      }
+    }
+
+    /* ================= TEMPLES POPUP ================= */
+
+    .temples-popup {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.85);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      opacity: 0;
+      transition: opacity 0.4s ease;
+    }
+
+    .temples-popup.active {
+      display: flex;
+      opacity: 1;
+    }
+
+    .temples-popup-box {
+      width: 90%;
+      max-width: 750px;
+      max-height: 85vh;
+      background: rgba(20, 20, 20, 0.95);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 30px;
+      padding: 40px;
+      position: relative;
+      box-shadow: 0 30px 60px rgba(0, 0, 0, 0.8), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+      display: flex;
+      flex-direction: column;
+      transform: scale(0.9) translateY(20px);
+      transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .temples-popup.active .temples-popup-box {
+      transform: scale(1) translateY(0);
+    }
+
+    .temples-close-btn {
+      position: absolute;
+      top: 25px;
+      right: 25px;
+      font-size: 32px;
+      color: rgba(255, 255, 255, 0.6);
+      cursor: pointer;
+      transition: 0.3s;
+      line-height: 1;
+      width: 40px;
+      height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50px;
+      background: rgba(255, 255, 255, 0.05);
+    }
+
+    .temples-close-btn:hover {
+      color: white;
+      background: rgba(255, 0, 85, 0.2);
+      transform: rotate(90deg);
+    }
+
+    .popup-title {
+      font-size: 38px;
+      font-weight: 700;
+      color: white;
+      text-align: center;
+      margin-bottom: 8px;
+      background: linear-gradient(135deg, #fff, #ffd0a8);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      letter-spacing: 0.5px;
+    }
+
+    .popup-subtitle {
+      font-size: 16px;
+      color: #b0b0b0;
+      text-align: center;
+      margin-bottom: 30px;
+      font-weight: 400;
+      letter-spacing: 0.5px;
+    }
+
+    .temples-list {
+      flex-grow: 1;
+      overflow-y: auto;
+      margin-bottom: 30px;
+      padding-right: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      max-height: 45vh;
+    }
+
+    /* Elegant Scrollbar */
+    .temples-list::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    .temples-list::-webkit-scrollbar-track {
+      background: rgba(255, 255, 255, 0.02);
+      border-radius: 10px;
+    }
+
+    .temples-list::-webkit-scrollbar-thumb {
+      background: linear-gradient(#ff7b00, #ff0055);
+      border-radius: 10px;
+    }
+
+    /* Temple Row */
+    .temple-row {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      padding: 16px;
+      border-radius: 20px;
+      transition: all 0.3s ease;
+    }
+
+    .temple-row:hover {
+      background: rgba(255, 255, 255, 0.06);
+      border-color: rgba(255, 123, 0, 0.3);
+      transform: translateY(-2px);
+    }
+
+    .temple-img {
+      width: 90px;
+      height: 90px;
+      border-radius: 15px;
+      object-fit: cover;
+      border: 2px solid rgba(255, 255, 255, 0.1);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+    }
+
+    .temple-details {
+      flex-grow: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .temple-name {
+      font-size: 20px;
+      font-weight: 600;
+      color: #ff9d42;
+      line-height: 1.3;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    .temple-name-en {
+      font-size: 14px;
+      color: rgba(255, 255, 255, 0.7);
+      font-weight: 500;
+    }
+
+    .temple-time {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      color: #aaa;
+      margin-top: 4px;
+    }
+
+    .time-icon {
+      color: #ff7b00;
+      font-size: 14px;
+    }
+
+    /* Custom Checkbox */
+    .checkbox-wrapper {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding-right: 10px;
+    }
+
+    .temple-checkbox, .hotel-checkbox, .place-checkbox, .ashram-checkbox {
+      position: absolute;
+      opacity: 0;
+      cursor: pointer;
+      height: 0;
+      width: 0;
+    }
+
+    .custom-checkbox {
+      position: relative;
+      display: block;
+      height: 28px;
+      width: 28px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 2px solid rgba(255, 255, 255, 0.2);
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+
+    .temple-row:hover .custom-checkbox {
+      border-color: rgba(255, 123, 0, 0.6);
+    }
+
+    .temple-checkbox:checked + .custom-checkbox,
+    .hotel-checkbox:checked + .custom-checkbox,
+    .place-checkbox:checked + .custom-checkbox,
+    .ashram-checkbox:checked + .custom-checkbox {
+      background: linear-gradient(135deg, #ff7b00, #ff0055);
+      border-color: transparent;
+      box-shadow: 0 4px 12px rgba(255, 0, 85, 0.4);
+    }
+
+    .custom-checkbox::after {
+      content: "";
+      position: absolute;
+      display: none;
+      left: 9px;
+      top: 5px;
+      width: 6px;
+      height: 12px;
+      border: solid white;
+      border-width: 0 2.5px 2.5px 0;
+      transform: rotate(45deg);
+    }
+
+    .temple-checkbox:checked + .custom-checkbox::after,
+    .hotel-checkbox:checked + .custom-checkbox::after,
+    .place-checkbox:checked + .custom-checkbox::after,
+    .ashram-checkbox:checked + .custom-checkbox::after {
+      display: block;
+    }
+
+    /* PDF Export Button */
+    .export-pdf-btn {
+      display: block;
+      margin: 20px auto 0;
+      padding: 12px 24px;
+      background: linear-gradient(135deg, #ffbe7a, #ff7b00);
+      color: #fff;
+      font-family: 'Poppins', sans-serif;
+      font-size: 16px;
+      font-weight: 600;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 15px rgba(255, 123, 0, 0.3);
+    }
+
+    .export-pdf-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(255, 123, 0, 0.5);
+    }
+
+    /* Save Button */
+    .save-btn {
+      width: 100%;
+      padding: 16px;
+      border: none;
+      border-radius: 20px;
+      background: linear-gradient(135deg, #ff7b00, #ff0055);
+      color: white;
+      font-size: 18px;
+      font-weight: 600;
+      letter-spacing: 1px;
+      cursor: pointer;
+      transition: all 0.3s;
+      box-shadow: 0 10px 30px rgba(255, 0, 85, 0.3);
+    }
+
+    .save-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 15px 40px rgba(255, 0, 85, 0.5);
+    }
+
+    .save-btn:active {
+      transform: translateY(-1px);
+    }
+
+    /* Toast Notification */
+    .toast {
+      position: fixed;
+      bottom: 30px;
+      left: 50%;
+      transform: translateX(-50%) translateY(100px);
+      background: rgba(20, 20, 20, 0.9);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-left: 4px solid #ff7b00;
+      color: white;
+      padding: 16px 32px;
+      border-radius: 12px;
+      font-size: 16px;
+      font-weight: 500;
+      box-shadow: 0 15px 40px rgba(0,0,0,0.5);
+      backdrop-filter: blur(10px);
+      z-index: 1001;
+      opacity: 0;
+      transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    .toast.show {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+    }
+
+    /* ================= VISIT TIME PICKER ================= */
+
+    .visit-time-container {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-top: 10px;
+      transition: all 0.3s ease;
+    }
+
+    .visit-time-label {
+      font-size: 13px;
+      font-weight: 500;
+      color: rgba(255, 255, 255, 0.7);
+    }
+
+    .visit-time-input {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 8px;
+      color: #ff9d42;
+      padding: 6px 12px;
+      font-family: 'Poppins', sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      outline: none;
+      transition: all 0.3s;
+      cursor: pointer;
+    }
+
+    .visit-time-input:focus {
+      border-color: #ff7b00;
+      box-shadow: 0 0 10px rgba(255, 123, 0, 0.4);
+      background: rgba(255, 255, 255, 0.12);
+    }
+
+    .visit-time-input:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+      border-color: rgba(255, 255, 255, 0.05);
+      color: rgba(255, 255, 255, 0.4);
+    }
+    
+    .visit-time-container.disabled {
+      opacity: 0.4;
+    }
+
+    /* ================= HOTELS TABS & BADGES ================= */
+    .hotels-tabs {
+      display: flex;
+      gap: 15px;
+      margin-bottom: 25px;
+      justify-content: center;
+    }
+
+    .tab-btn {
+      flex: 1;
+      padding: 12px 20px;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.04);
+      color: rgba(255, 255, 255, 0.7);
+      font-family: 'Poppins', sans-serif;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .tab-btn:hover {
+      background: rgba(255, 255, 255, 0.08);
+      color: white;
+      border-color: rgba(255, 123, 0, 0.4);
+    }
+
+    .tab-btn.active {
+      background: linear-gradient(135deg, #ff7b00, #ff0055);
+      color: white;
+      border-color: transparent;
+      box-shadow: 0 4px 15px rgba(255, 0, 85, 0.35);
+    }
+
+    .tab-content {
+      display: none;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .tab-content.active {
+      display: flex;
+      animation: fadeInSlide 0.4s ease;
+    }
+
+    .hotel-badge {
+      align-self: flex-start;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-top: 2px;
+    }
+
+    .badge-stay {
+      background: rgba(0, 191, 255, 0.15);
+      color: #00bfff;
+      border: 1px solid rgba(0, 191, 255, 0.3);
+    }
+
+    .badge-eat {
+      background: rgba(0, 255, 127, 0.15);
+      color: #00ff7f;
+      border: 1px solid rgba(0, 255, 127, 0.3);
+    }
+
+    @keyframes fadeInSlide {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* ================= JOURNEY DETAILS DASHBOARD STYLES ================= */
+    .journey-details-container {
+      width: 90%;
+      max-width: 1450px;
+      margin: 50px auto 100px auto;
+      background: rgba(20, 20, 20, 0.55);
+      backdrop-filter: blur(15px);
+      -webkit-backdrop-filter: blur(15px);
+      border: 1px solid rgba(255, 157, 66, 0.3);
+      border-radius: 35px;
+      padding: 40px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5), 0 0 30px rgba(255, 123, 0, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+      animation: fadeInSlide 0.6s ease;
+    }
+
+    .journey-title {
+      font-size: 32px;
+      font-weight: 700;
+      color: #ff9d42;
+      text-align: center;
+      margin-bottom: 30px;
+      letter-spacing: 1px;
+      background: linear-gradient(135deg, #ffbe7a, #ff7b00);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-transform: uppercase;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    .journey-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    .journey-table th {
+      padding: 18px 20px;
+      font-size: 14px;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: rgba(255, 255, 255, 0.6);
+      border-bottom: 2px solid rgba(255, 255, 255, 0.1);
+      font-weight: 600;
+    }
+
+    .journey-table td {
+      padding: 22px 20px;
+      font-size: 15px;
+      color: white;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+      vertical-align: middle;
+      transition: all 0.3s ease;
+    }
+
+    .journey-row {
+      transition: all 0.3s ease;
+    }
+
+    .journey-row:hover {
+      background: rgba(255, 255, 255, 0.02);
+    }
+
+    .journey-row:hover td {
+      color: #ff9d42;
+    }
+
+    .item-title {
+      font-size: 16px;
+      font-weight: 600;
+      color: white;
+      margin-bottom: 3px;
+    }
+
+    .item-subtitle {
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.5);
+      font-weight: 400;
+    }
+
+    .time-highlight {
+      font-size: 15px;
+      font-weight: 700;
+      color: #ff9d42;
+      background: rgba(255, 157, 66, 0.12);
+      padding: 6px 14px;
+      border-radius: 30px;
+      border: 1px solid rgba(255, 157, 66, 0.25);
+      display: inline-block;
+      box-shadow: 0 0 10px rgba(255, 123, 0, 0.1);
+    }
+
+    .journey-badge {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 8px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .badge-temple {
+      background: rgba(255, 69, 0, 0.15);
+      color: #ff4500;
+      border: 1px solid rgba(255, 69, 0, 0.3);
+    }
+
+    .badge-stay {
+      background: rgba(0, 191, 255, 0.15);
+      color: #00bfff;
+      border: 1px solid rgba(0, 191, 255, 0.3);
+    }
+
+    .badge-eat {
+      background: rgba(0, 255, 127, 0.15);
+      color: #00ff7f;
+      border: 1px solid rgba(0, 255, 127, 0.3);
+    }
+
+    .badge-place {
+      background: rgba(238, 130, 238, 0.15);
+      color: #ee82ee;
+      border: 1px solid rgba(238, 130, 238, 0.3);
+    }
+
+    .badge-ashram {
+      background: rgba(255, 215, 0, 0.15);
+      color: #ffd700;
+      border: 1px solid rgba(255, 215, 0, 0.3);
+    }
+
+    .remove-item-btn {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: rgba(255, 255, 255, 0.6);
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      font-size: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      outline: none;
+    }
+
+    .remove-item-btn:hover {
+      background: rgba(255, 0, 85, 0.2);
+      border-color: rgba(255, 0, 85, 0.4);
+      color: #ff0055;
+      transform: scale(1.1) rotate(90deg);
+    }
+
+    .journey-empty-state {
+      text-align: center;
+      padding: 40px 20px;
+    }
+
+    .empty-text {
+      font-size: 15px;
+      color: rgba(255, 255, 255, 0.45);
+      font-weight: 400;
+      line-height: 1.6;
+      letter-spacing: 0.5px;
+    }
+
+  </style>
+  <!-- jsPDF for programmatic PDF export -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+
+<body>
+
+  <!-- ================= BACKGROUND VIDEO ================= -->
+
+  <video autoplay muted loop playsinline class="bg-video">
+
+    <source
+      src="{{ url_for('static', filename='palani.mp4') }}"
+      type="video/mp4"
+    >
+
+  </video>
+
+  <!-- ================= OVERLAY ================= -->
+
+  <div class="overlay"></div>
+
+  <!-- ================= NAVBAR ================= -->
+
+  <div class="navbar">
+
+    <div class="logo">
+      Palani Divine
+    </div>
+
+    <button class="nav-btn">
+      Explore More
+    </button>
+
+  </div>
+
+  <!-- ================= HERO ================= -->
+
+  <div class="top-section">
+
+    <h1>
+      Select Your Divine Journey
+    </h1>
+
+    <p>
+      Destination : {{ destination }}
+      |
+      Guests : {{ guests }}
+    </p>
+
+  </div>
+
+  <!-- ================= PACKAGE CARDS ================= -->
+
+  <div class="packages">
+
+    <!-- TEMPLE -->
+
+    <div class="card">
+
+      <video autoplay muted loop playsinline class="card-video">
+
+        <source
+          src="{{ url_for('static', filename='temple.mp4') }}"
+          type="video/mp4"
+        >
+
+      </video>
+
+      <div class="card-content">
+
+
+        <button class="view-btn" onclick="openTemplesPopup()">
+          Explore Temples →
+        </button>
+
+      </div>
+
+    </div>
+
+    <!-- HOTELS -->
+
+    <div class="card">
+
+      <video autoplay muted loop playsinline class="card-video">
+
+        <source
+          src="{{ url_for('static', filename='hotels.mp4') }}"
+          type="video/mp4"
+        >
+
+      </video>
+
+      <div class="card-content">
+
+
+        <button class="view-btn" onclick="openHotelsPopup()">
+          View Hotels →
+        </button>
+
+      </div>
+
+    </div>
+
+    <!-- TOURIST -->
+
+    <div class="card">
+
+      <video autoplay muted loop playsinline class="card-video">
+
+        <source
+          src="{{ url_for('static', filename='tourist.mp4') }}"
+          type="video/mp4"
+        >
+
+      </video>
+
+      <div class="card-content">
+
+
+        <button class="view-btn" onclick="openPlacesPopup()">
+          Explore Places →
+        </button>
+
+      </div>
+
+    </div>
+
+    <!-- ASHRAMAMS -->
+
+    <div class="card">
+
+      <video autoplay muted loop playsinline class="card-video">
+
+        <source
+          src="{{ url_for('static', filename='ashramam.mp4') }}"
+          type="video/mp4"
+        >
+
+      </video>
+
+      <div class="card-content">
+
+        <button class="view-btn" onclick="openAshramsPopup()">
+          Visit Ashramams →
+        </button>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- ================= JOURNEY DETAILS DASHBOARD ================= -->
+  <div class="journey-details-container" id="journeyDetails">
+    <h2 class="journey-title">Journey Details</h2>
+    <div id="journeyContent">
+      <!-- Dynamic table or empty state loaded via JavaScript -->
+    </div>
+  </div>
+
+  <!-- ================= TEMPLES POPUP ================= -->
+  <div class="temples-popup" id="templesPopup">
+    <div class="temples-popup-box">
+      <span class="temples-close-btn" onclick="closeTemplesPopup()">&times;</span>
+      
+      <h2 class="popup-title">Near by Temples</h2>
+      <p class="popup-subtitle">Destination : {{ destination }} | Guests : {{ guests }}</p>
+      
+      <div class="temples-list">
+        <!-- Temple 1 -->
+        <div class="temple-row">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/6/6d/Palani_temple.jpg" alt="Arulmigu Dhandayuthapani Swamy Temple" class="temple-img">
+          <div class="temple-details">
+            <h3 class="temple-name">அருள்மிகு தண்டாயுதபாணி சுவாமி திருக்கோயில்</h3>
+            <p class="temple-name-en">Arulmigu Dhandayuthapani Swamy Temple (Hill Temple)</p>
+            <p class="temple-time">
+              <span class="time-icon">⏰</span> 
+              <span>Opening: 6:00 AM | Closing: 9:00 PM</span>
+            </p>
+            <div class="visit-time-container">
+              <span class="visit-time-label">Preferred Visit Time:</span>
+              <input type="time" id="visit-time-1" class="visit-time-input" value="08:00">
+            </div>
+          </div>
+          <div class="checkbox-wrapper">
+            <input type="checkbox" id="temple1" class="temple-checkbox" checked>
+            <label for="temple1" class="custom-checkbox"></label>
+          </div>
+        </div>
+
+        <!-- Temple 2 -->
+        <div class="temple-row">
+          <img src="https://tse4.mm.bing.net/th/id/OIP.UyNvUaOtVeEibVmLdV-Z1gHaFl?rs=1&pid=ImgDetMain&o=7&rm=3" alt="Thiru Avinankudi Temple" class="temple-img">
+          <div class="temple-details">
+            <h3 class="temple-name">அருள்மிகு திருஆவினன்குடி திருக்கோயில்</h3>
+            <p class="temple-name-en">Thiru Avinankudi Temple (Foot Hill)</p>
+            <p class="temple-time">
+              <span class="time-icon">⏰</span> 
+              <span>Opening: 6:00 AM | Closing: 8:30 PM</span>
+            </p>
+            <div class="visit-time-container">
+              <span class="visit-time-label">Preferred Visit Time:</span>
+              <input type="time" id="visit-time-2" class="visit-time-input" value="09:30">
+            </div>
+          </div>
+          <div class="checkbox-wrapper">
+            <input type="checkbox" id="temple2" class="temple-checkbox" checked>
+            <label for="temple2" class="custom-checkbox"></label>
+          </div>
+        </div>
+
+        <!-- Temple 3 -->
+        <div class="temple-row">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/b/b6/Devikapuram_inner_gopura.jpg" alt="Periya Nayaki Amman Temple" class="temple-img">
+          <div class="temple-details">
+            <h3 class="temple-name">பெரியநாயகி அம்மன் திருக்கோயில்</h3>
+            <p class="temple-name-en">Periya Nayaki Amman Temple (Town Temple)</p>
+            <p class="temple-time">
+              <span class="time-icon">⏰</span> 
+              <span>Opening: 6:00 AM - 12:00 PM | 4:00 PM - 8:30 PM</span>
+            </p>
+            <div class="visit-time-container">
+              <span class="visit-time-label">Preferred Visit Time:</span>
+              <input type="time" id="visit-time-3" class="visit-time-input" value="11:00">
+            </div>
+          </div>
+          <div class="checkbox-wrapper">
+            <input type="checkbox" id="temple3" class="temple-checkbox">
+            <label for="temple3" class="custom-checkbox"></label>
+          </div>
+        </div>
+
+        <!-- Temple 4 -->
+        <div class="temple-row">
+          <img src="https://tse4.mm.bing.net/th/id/OIP.PnGBh0iL0rfpa9_cxzkzhAHaD2?rs=1&pid=ImgDetMain&o=7&rm=3" alt="Idumban Hill Temple" class="temple-img">
+          <div class="temple-details">
+            <h3 class="temple-name">இடும்பன் மலை திருக்கோயில்</h3>
+            <p class="temple-name-en">Idumban Hill Temple</p>
+            <p class="temple-time">
+              <span class="time-icon">⏰</span> 
+              <span>Opening: 6:00 AM | Closing: 6:00 PM</span>
+            </p>
+            <div class="visit-time-container">
+              <span class="visit-time-label">Preferred Visit Time:</span>
+              <input type="time" id="visit-time-4" class="visit-time-input" value="16:30">
+            </div>
+          </div>
+          <div class="checkbox-wrapper">
+            <input type="checkbox" id="temple4" class="temple-checkbox">
+            <label for="temple4" class="custom-checkbox"></label>
+          </div>
+        </div>
+
+        <!-- Temple 5 -->
+        <div class="temple-row">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/2/25/Dindigulkottaimariammantemple.jpg" alt="Kottai Mariamman Temple" class="temple-img">
+          <div class="temple-details">
+            <h3 class="temple-name">கோட்டை மாரியம்மன் திருக்கோயில்</h3>
+            <p class="temple-name-en">Kottai Mariamman Temple</p>
+            <p class="temple-time">
+              <span class="time-icon">⏰</span> 
+              <span>Opening: 6:00 AM - 11:30 AM | 4:30 PM - 8:30 PM</span>
+            </p>
+            <div class="visit-time-container">
+              <span class="visit-time-label">Preferred Visit Time:</span>
+              <input type="time" id="visit-time-5" class="visit-time-input" value="18:00">
+            </div>
+          </div>
+          <div class="checkbox-wrapper">
+            <input type="checkbox" id="temple5" class="temple-checkbox">
+            <label for="temple5" class="custom-checkbox"></label>
+          </div>
+        </div>
+      </div>
+
+      <button class="save-btn" onclick="saveSelectedTemples()">Save Temples</button>
+    </div>
+  </div>
+
+  <!-- ================= HOTELS & DINING POPUP ================= -->
+  <div class="temples-popup" id="hotelsPopup">
+    <div class="temples-popup-box">
+      <span class="temples-close-btn" onclick="closeHotelsPopup()">&times;</span>
+      
+      <h2 class="popup-title">Hotels & Dining</h2>
+      <p class="popup-subtitle">Destination : {{ destination }} | Guests : {{ guests }}</p>
+      
+      <!-- Tab Navigation -->
+      <div class="hotels-tabs">
+        <button class="tab-btn active" id="tabStaysBtn" onclick="switchHotelsTab('stays')">🏨 Stays & Accommodation</button>
+        <button class="tab-btn" id="tabDiningBtn" onclick="switchHotelsTab('dining')">🍽️ Restaurants & Dining</button>
+      </div>
+
+      <!-- Tab Content: Stays -->
+      <div class="tab-content active" id="staysContent">
+        <div class="temples-list">
+          <!-- Stay 1 -->
+          <div class="temple-row hotel-row">
+            <img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?q=80&w=300&auto=format&fit=crop" alt="Regency Palani by GRT Hotels" class="temple-img">
+            <div class="temple-details">
+              <h3 class="temple-name">ரீஜென்சி பழனி - ஜி.ஆர்.டி ஹோட்டல்ஸ்</h3>
+              <p class="temple-name-en">Regency Palani by GRT Hotels</p>
+              <span class="hotel-badge badge-stay">Stay</span>
+              <p class="temple-time">
+                <span class="time-icon">📍</span> 
+                <span>Premium 4-Star Luxury | 1.5 km to Temple</span>
+              </p>
+              <div class="visit-time-container">
+                <span class="visit-time-label">Preferred Check-in Time:</span>
+                <input type="time" id="stay-time-1" class="visit-time-input" value="12:00">
+              </div>
+            </div>
+            <div class="checkbox-wrapper">
+              <input type="checkbox" id="stay1" class="hotel-checkbox" checked>
+              <label for="stay1" class="custom-checkbox"></label>
+            </div>
+          </div>
+
+          <!-- Stay 2 -->
+          <div class="temple-row hotel-row">
+            <img src="https://images.unsplash.com/photo-1582719508461-905c673771fd?q=80&w=300&auto=format&fit=crop" alt="Hotel Ganpat Grand" class="temple-img">
+            <div class="temple-details">
+              <h3 class="temple-name">ஹோட்டல் கணபத் கிராண்ட்</h3>
+              <p class="temple-name-en">Hotel Ganpat Grand</p>
+              <span class="hotel-badge badge-stay">Stay</span>
+              <p class="temple-time">
+                <span class="time-icon">📍</span> 
+                <span>Family Rooms & Suites | Opposite Adivaram</span>
+              </p>
+              <div class="visit-time-container">
+                <span class="visit-time-label">Preferred Check-in Time:</span>
+                <input type="time" id="stay-time-2" class="visit-time-input" value="11:30">
+              </div>
+            </div>
+            <div class="checkbox-wrapper">
+              <input type="checkbox" id="stay2" class="hotel-checkbox">
+              <label for="stay2" class="custom-checkbox"></label>
+            </div>
+          </div>
+
+          <!-- Stay 3 -->
+          <div class="temple-row hotel-row">
+            <img src="https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?q=80&w=300&auto=format&fit=crop" alt="Hotel SR Palani" class="temple-img">
+            <div class="temple-details">
+              <h3 class="temple-name">ஹோட்டல் எஸ்.ஆர் பழனி</h3>
+              <p class="temple-name-en">Hotel SR Palani</p>
+              <span class="hotel-badge badge-stay">Stay</span>
+              <p class="temple-time">
+                <span class="time-icon">📍</span> 
+                <span>Modern Amenities | Very Close to Foothills</span>
+              </p>
+              <div class="visit-time-container">
+                <span class="visit-time-label">Preferred Check-in Time:</span>
+                <input type="time" id="stay-time-3" class="visit-time-input" value="14:00">
+              </div>
+            </div>
+            <div class="checkbox-wrapper">
+              <input type="checkbox" id="stay3" class="hotel-checkbox">
+              <label for="stay3" class="custom-checkbox"></label>
+            </div>
+          </div>
+
+          <!-- Stay 4 -->
+          <div class="temple-row hotel-row">
+            <img src="https://images.unsplash.com/photo-1590490360182-c33d57733427?q=80&w=300&auto=format&fit=crop" alt="Jayam Hotel" class="temple-img">
+            <div class="temple-details">
+              <h3 class="temple-name">ஜெயம் ஹோட்டல்</h3>
+              <p class="temple-name-en">Jayam Hotel</p>
+              <span class="hotel-badge badge-stay">Stay</span>
+              <p class="temple-time">
+                <span class="time-icon">📍</span> 
+                <span>Affordable Premium Comfort | Peaceful Area</span>
+              </p>
+              <div class="visit-time-container">
+                <span class="visit-time-label">Preferred Check-in Time:</span>
+                <input type="time" id="stay-time-4" class="visit-time-input" value="12:00">
+              </div>
+            </div>
+            <div class="checkbox-wrapper">
+              <input type="checkbox" id="stay4" class="hotel-checkbox">
+              <label for="stay4" class="custom-checkbox"></label>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab Content: Dining -->
+      <div class="tab-content" id="diningContent">
+        <div class="temples-list">
+          <!-- Eat 1 -->
+          <div class="temple-row hotel-row">
+            <img src="https://images.unsplash.com/photo-1610192244261-3f33de3f55e4?q=80&w=300&auto=format&fit=crop" alt="Nalapakam Vegetarian Restaurant" class="temple-img">
+            <div class="temple-details">
+              <h3 class="temple-name">நளபாகம் சைவ உணவகம்</h3>
+              <p class="temple-name-en">Nalapakam Vegetarian Restaurant</p>
+              <span class="hotel-badge badge-eat">Eat</span>
+              <p class="temple-time">
+                <span class="time-icon">🍳</span> 
+                <span>100% Pure Veg Multi-Cuisine | Famous for Thali</span>
+              </p>
+              <div class="visit-time-container">
+                <span class="visit-time-label">Expected Dining Time:</span>
+                <input type="time" id="eat-time-1" class="visit-time-input" value="13:00">
+              </div>
+            </div>
+            <div class="checkbox-wrapper">
+              <input type="checkbox" id="eat1" class="hotel-checkbox" checked>
+              <label for="eat1" class="custom-checkbox"></label>
+            </div>
+          </div>
+
+          <!-- Eat 2 -->
+          <div class="temple-row hotel-row">
+            <img src="https://images.unsplash.com/photo-1668236543090-82eba5ee5976?q=80&w=300&auto=format&fit=crop" alt="Amudham Veg Restaurant" class="temple-img">
+            <div class="temple-details">
+              <h3 class="temple-name">அமுதம் சைவ உணவகம் (ஹோட்டல் சுபம்)</h3>
+              <p class="temple-name-en">Amudham Veg Restaurant (Hotel Subam)</p>
+              <span class="hotel-badge badge-eat">Eat</span>
+              <p class="temple-time">
+                <span class="time-icon">🍳</span> 
+                <span>South Indian Specialties | Famous Panchamirtha Dosa</span>
+              </p>
+              <div class="visit-time-container">
+                <span class="visit-time-label">Expected Dining Time:</span>
+                <input type="time" id="eat-time-2" class="visit-time-input" value="20:00">
+              </div>
+            </div>
+            <div class="checkbox-wrapper">
+              <input type="checkbox" id="eat2" class="hotel-checkbox">
+              <label for="eat2" class="custom-checkbox"></label>
+            </div>
+          </div>
+
+          <!-- Eat 3 -->
+          <div class="temple-row hotel-row">
+            <img src="https://images.unsplash.com/photo-1589301760014-d929f3979dbc?q=80&w=300&auto=format&fit=crop" alt="Sri Annapoorani Veg Restaurant" class="temple-img">
+            <div class="temple-details">
+              <h3 class="temple-name">ஸ்ரீ அன்னபூரணி சைவ உணவகம்</h3>
+              <p class="temple-name-en">Sri Annapoorani Veg Restaurant</p>
+              <span class="hotel-badge badge-eat">Eat</span>
+              <p class="temple-time">
+                <span class="time-icon">🍳</span> 
+                <span>Traditional Tamil Breakfast & Dinners</span>
+              </p>
+              <div class="visit-time-container">
+                <span class="visit-time-label">Expected Dining Time:</span>
+                <input type="time" id="eat-time-3" class="visit-time-input" value="08:30">
+              </div>
+            </div>
+            <div class="checkbox-wrapper">
+              <input type="checkbox" id="eat3" class="hotel-checkbox">
+              <label for="eat3" class="custom-checkbox"></label>
+            </div>
+          </div>
+
+          <!-- Eat 4 -->
+          <div class="temple-row hotel-row">
+            <img src="https://images.unsplash.com/photo-1541832676-9b763b0239ab?q=80&w=300&auto=format&fit=crop" alt="Hotel Gowri Krishna" class="temple-img">
+            <div class="temple-details">
+              <h3 class="temple-name">ஹோட்டல் கௌரி கிருஷ்ணா</h3>
+              <p class="temple-name-en">Hotel Gowri Krishna</p>
+              <span class="hotel-badge badge-eat">Eat</span>
+              <p class="temple-time">
+                <span class="time-icon">🍳</span> 
+                <span>Quick-Service South Indian & Filter Coffee</span>
+              </p>
+              <div class="visit-time-container">
+                <span class="visit-time-label">Expected Dining Time:</span>
+                <input type="time" id="eat-time-4" class="visit-time-input" value="16:00">
+              </div>
+            </div>
+            <div class="checkbox-wrapper">
+              <input type="checkbox" id="eat4" class="hotel-checkbox">
+              <label for="eat4" class="custom-checkbox"></label>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <button class="save-btn" onclick="saveSelectedHotels()">Save Selections</button>
+    </div>
+  </div>
+
+  <!-- ================= PLACES TO VISIT POPUP ================= -->
+  <div class="temples-popup" id="placesPopup">
+    <div class="temples-popup-box">
+      <span class="temples-close-btn" onclick="closePlacesPopup()">&times;</span>
+      
+      <h2 class="popup-title">Places to Visit</h2>
+      <p class="popup-subtitle">Destination : {{ destination }} | Guests : {{ guests }}</p>
+      
+      <div class="temples-list">
+        <!-- Place 1 -->
+        <div class="temple-row place-row">
+          <img src="https://images.unsplash.com/photo-1544735716-392fe2489ffa?q=80&w=300&auto=format&fit=crop" alt="Kodaikanal Hill Station" class="temple-img">
+          <div class="temple-details">
+            <h3 class="temple-name">கொடைக்கானல் மலைவாஸ்தலம்</h3>
+            <p class="temple-name-en">Kodaikanal Hill Station</p>
+            <p class="temple-time">
+              <span class="time-icon">⏰</span> 
+              <span>Opening: 9:00 AM | Closing: 6:00 PM</span>
+            </p>
+            <div class="visit-time-container">
+              <span class="visit-time-label">Preferred Visit Time:</span>
+              <input type="time" id="place-time-1" class="visit-time-input" value="10:00">
+            </div>
+          </div>
+          <div class="checkbox-wrapper">
+            <input type="checkbox" id="place1" class="place-checkbox" checked>
+            <label for="place1" class="custom-checkbox"></label>
+          </div>
+        </div>
+
+        <!-- Place 2 -->
+        <div class="temple-row place-row">
+          <img src="https://images.unsplash.com/photo-1501785888041-af3ef285b470?q=80&w=300&auto=format&fit=crop" alt="Palar Porandalar Dam" class="temple-img">
+          <div class="temple-details">
+            <h3 class="temple-name">பாலாறு பொருந்தலாறு அணை</h3>
+            <p class="temple-name-en">Palar Porandalar Dam</p>
+            <p class="temple-time">
+              <span class="time-icon">⏰</span> 
+              <span>Opening: 9:00 AM | Closing: 6:00 PM</span>
+            </p>
+            <div class="visit-time-container">
+              <span class="visit-time-label">Preferred Visit Time:</span>
+              <input type="time" id="place-time-2" class="visit-time-input" value="11:30">
+            </div>
+          </div>
+          <div class="checkbox-wrapper">
+            <input type="checkbox" id="place2" class="place-checkbox">
+            <label for="place2" class="custom-checkbox"></label>
+          </div>
+        </div>
+
+        <!-- Place 3 -->
+        <div class="temple-row place-row">
+          <img src="https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?q=80&w=300&auto=format&fit=crop" alt="Varathamanathi Dam" class="temple-img">
+          <div class="temple-details">
+            <h3 class="temple-name">வரதமாநதி அணை</h3>
+            <p class="temple-name-en">Varathamanathi Dam</p>
+            <p class="temple-time">
+              <span class="time-icon">⏰</span> 
+              <span>Opening: 9:00 AM | Closing: 6:00 PM</span>
+            </p>
+            <div class="visit-time-container">
+              <span class="visit-time-label">Preferred Visit Time:</span>
+              <input type="time" id="place-time-3" class="visit-time-input" value="14:00">
+            </div>
+          </div>
+          <div class="checkbox-wrapper">
+            <input type="checkbox" id="place3" class="place-checkbox">
+            <label for="place3" class="custom-checkbox"></label>
+          </div>
+        </div>
+
+        <!-- Place 4 -->
+        <div class="temple-row place-row">
+          <img src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?q=80&w=300&auto=format&fit=crop" alt="Palani Hills Wildlife Sanctuary" class="temple-img">
+          <div class="temple-details">
+            <h3 class="temple-name">பழனி மலை வனவிலங்கு சரணாலயம்</h3>
+            <p class="temple-name-en">Palani Hills Wildlife Sanctuary</p>
+            <p class="temple-time">
+              <span class="time-icon">⏰</span> 
+              <span>Opening: 9:00 AM | Closing: 6:00 PM</span>
+            </p>
+            <div class="visit-time-container">
+              <span class="visit-time-label">Preferred Visit Time:</span>
+              <input type="time" id="place-time-4" class="visit-time-input" value="15:30">
+            </div>
+          </div>
+          <div class="checkbox-wrapper">
+            <input type="checkbox" id="place4" class="place-checkbox">
+            <label for="place4" class="custom-checkbox"></label>
+          </div>
+        </div>
+
+        <!-- Place 5 -->
+        <div class="temple-row place-row">
+          <img src="https://images.unsplash.com/photo-1473081556163-2a17de81fc97?q=80&w=300&auto=format&fit=crop" alt="Kuthiraiyar Dam Waterfall" class="temple-img">
+          <div class="temple-details">
+            <h3 class="temple-name">குதிரையாறு அணை நீர்வீழ்ச்சி</h3>
+            <p class="temple-name-en">Kuthiraiyar Dam Waterfall</p>
+            <p class="temple-time">
+              <span class="time-icon">⏰</span> 
+              <span>Opening: 9:00 AM | Closing: 6:00 PM</span>
+            </p>
+            <div class="visit-time-container">
+              <span class="visit-time-label">Preferred Visit Time:</span>
+              <input type="time" id="place-time-5" class="visit-time-input" value="16:30">
+            </div>
+          </div>
+          <div class="checkbox-wrapper">
+            <input type="checkbox" id="place5" class="place-checkbox">
+            <label for="place5" class="custom-checkbox"></label>
+          </div>
+        </div>
+      </div>
+
+      <button class="save-btn" onclick="saveSelectedPlaces()">Save Places</button>
+    </div>
+  </div>
+
+  <!-- ================= ASHRAMS POPUP ================= -->
+  <div class="temples-popup" id="ashramsPopup">
+    <div class="temples-popup-box">
+      <span class="temples-close-btn" onclick="closeAshramsPopup()">&times;</span>
+      
+      <h2 class="popup-title">Ashramams</h2>
+      <p class="popup-subtitle">Destination : {{ destination }} | Guests : {{ guests }}</p>
+      
+      <div class="temples-list">
+        <!-- Ashram 1 -->
+        <div class="temple-row ashram-row">
+          <img src="https://images.unsplash.com/photo-1545389336-cf090694435e?q=80&w=300&auto=format&fit=crop" alt="Sri Palani Andavar Ashramam" class="temple-img">
+          <div class="temple-details">
+            <h3 class="temple-name">ஸ்ரீ பழனி ஆண்டவர் ஆஸ்ரமம்</h3>
+            <p class="temple-name-en">Sri Palani Andavar Ashramam</p>
+            <p class="temple-time">
+              <span class="time-icon">🙏</span> 
+              <span>Spiritual Retreat | Meditation & Yoga Sessions</span>
+            </p>
+            <div class="visit-time-container">
+              <span class="visit-time-label">Preferred Check-in Time:</span>
+              <input type="time" id="ashram-time-1" class="visit-time-input" value="06:00">
+            </div>
+          </div>
+          <div class="checkbox-wrapper">
+            <input type="checkbox" id="ashram1" class="ashram-checkbox" checked>
+            <label for="ashram1" class="custom-checkbox"></label>
+          </div>
+        </div>
+
+        <!-- Ashram 2 -->
+        <div class="temple-row ashram-row">
+          <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=300&auto=format&fit=crop" alt="Bogar Siddhar Ashramam" class="temple-img">
+          <div class="temple-details">
+            <h3 class="temple-name">போகர் சித்தர் ஆஸ்ரமம்</h3>
+            <p class="temple-name-en">Bogar Siddhar Ashramam</p>
+            <p class="temple-time">
+              <span class="time-icon">🙏</span> 
+              <span>Ancient Siddha Heritage | Herbal Medicine Tours</span>
+            </p>
+            <div class="visit-time-container">
+              <span class="visit-time-label">Preferred Check-in Time:</span>
+              <input type="time" id="ashram-time-2" class="visit-time-input" value="07:00">
+            </div>
+          </div>
+          <div class="checkbox-wrapper">
+            <input type="checkbox" id="ashram2" class="ashram-checkbox">
+            <label for="ashram2" class="custom-checkbox"></label>
+          </div>
+        </div>
+
+        <!-- Ashram 3 -->
+        <div class="temple-row ashram-row">
+          <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=300&auto=format&fit=crop" alt="Kunrakudi Adigalar Ashramam" class="temple-img">
+          <div class="temple-details">
+            <h3 class="temple-name">குன்றக்குடி அடிகளார் ஆஸ்ரமம்</h3>
+            <p class="temple-name-en">Kunrakudi Adigalar Ashramam</p>
+            <p class="temple-time">
+              <span class="time-icon">🙏</span> 
+              <span>Tamil Spiritual Learning | Devotional Discourses</span>
+            </p>
+            <div class="visit-time-container">
+              <span class="visit-time-label">Preferred Check-in Time:</span>
+              <input type="time" id="ashram-time-3" class="visit-time-input" value="09:00">
+            </div>
+          </div>
+          <div class="checkbox-wrapper">
+            <input type="checkbox" id="ashram3" class="ashram-checkbox">
+            <label for="ashram3" class="custom-checkbox"></label>
+          </div>
+        </div>
+
+        <!-- Ashram 4 -->
+        <div class="temple-row ashram-row">
+          <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?q=80&w=300&auto=format&fit=crop" alt="Palani Dhandayuthapani Adheenam" class="temple-img">
+          <div class="temple-details">
+            <h3 class="temple-name">பழனி தண்டாயுதபாணி ஆதீனம்</h3>
+            <p class="temple-name-en">Palani Dhandayuthapani Adheenam</p>
+            <p class="temple-time">
+              <span class="time-icon">🙏</span> 
+              <span>Saiva Siddhanta School | Traditional Vedic Studies</span>
+            </p>
+            <div class="visit-time-container">
+              <span class="visit-time-label">Preferred Check-in Time:</span>
+              <input type="time" id="ashram-time-4" class="visit-time-input" value="10:00">
+            </div>
+          </div>
+          <div class="checkbox-wrapper">
+            <input type="checkbox" id="ashram4" class="ashram-checkbox">
+            <label for="ashram4" class="custom-checkbox"></label>
+          </div>
+        </div>
+      </div>
+
+      <button class="save-btn" onclick="saveSelectedAshrams()">Save Ashrams</button>
+    </div>
+  </div>
+
+  <!-- Custom Toast Notification -->
+  <div class="toast" id="toast">Temples saved successfully!</div>
+
+  <!-- ================= POPUP LOGIC ================= -->
+  <script>
+    function openTemplesPopup() {
+      const popup = document.getElementById("templesPopup");
+      popup.style.display = "flex";
+      // Force a reflow to trigger transition
+      popup.offsetHeight;
+      popup.classList.add("active");
+      document.body.style.overflow = "hidden"; // Prevent background scroll
+    }
+
+    function closeTemplesPopup() {
+      const popup = document.getElementById("templesPopup");
+      popup.classList.remove("active");
+      setTimeout(() => {
+        popup.style.display = "none";
+        document.body.style.overflow = "auto"; // Restore scroll
+      }, 400);
+    }
+
+    function openHotelsPopup() {
+      const popup = document.getElementById("hotelsPopup");
+      popup.style.display = "flex";
+      popup.offsetHeight;
+      popup.classList.add("active");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeHotelsPopup() {
+      const popup = document.getElementById("hotelsPopup");
+      popup.classList.remove("active");
+      setTimeout(() => {
+        popup.style.display = "none";
+        document.body.style.overflow = "auto";
+      }, 400);
+    }
+
+    function switchHotelsTab(tabName) {
+      const tabStaysBtn = document.getElementById("tabStaysBtn");
+      const tabDiningBtn = document.getElementById("tabDiningBtn");
+      const staysContent = document.getElementById("staysContent");
+      const diningContent = document.getElementById("diningContent");
+
+      if (tabName === 'stays') {
+        tabStaysBtn.classList.add("active");
+        tabDiningBtn.classList.remove("active");
+        staysContent.classList.add("active");
+        diningContent.classList.remove("active");
+      } else {
+        tabStaysBtn.classList.remove("active");
+        tabDiningBtn.classList.add("active");
+        staysContent.classList.remove("active");
+        diningContent.classList.add("active");
+      }
+    }
+
+    function formatVisitTime(timeStr) {
+      try {
+        const [hour, min] = timeStr.split(":");
+        const h = parseInt(hour);
+        const ampm = h >= 12 ? "PM" : "AM";
+        const displayHour = h % 12 || 12;
+        return `${displayHour}:${min} ${ampm}`;
+      } catch (e) {
+        return timeStr;
+      }
+    }
+
+    function openPlacesPopup() {
+      const popup = document.getElementById("placesPopup");
+      popup.style.display = "flex";
+      popup.offsetHeight;
+      popup.classList.add("active");
+      document.body.style.overflow = "hidden";
+    }
+
+    function openAshramsPopup() {
+      const popup = document.getElementById("ashramsPopup");
+      popup.style.display = "flex";
+      popup.offsetHeight;
+      popup.classList.add("active");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeAshramsPopup() {
+      const popup = document.getElementById("ashramsPopup");
+      popup.classList.remove("active");
+      setTimeout(() => {
+        popup.style.display = "none";
+        document.body.style.overflow = "auto";
+      }, 400);
+    }
+
+    function closePlacesPopup() {
+      const popup = document.getElementById("placesPopup");
+      popup.classList.remove("active");
+      setTimeout(() => {
+        popup.style.display = "none";
+        document.body.style.overflow = "auto";
+      }, 400);
+    }
+
+    function saveSelectedTemples() {
+      const checkedTemples = document.querySelectorAll(".temple-checkbox:checked");
+      const savedCount = checkedTemples.length;
+      
+      closeTemplesPopup();
+      
+      const toast = document.getElementById("toast");
+      toast.style.whiteSpace = "pre-line"; // Allow multiline display
+      toast.style.lineHeight = "1.5";
+      
+      if (savedCount > 0) {
+        let details = [];
+        checkedTemples.forEach(chk => {
+          const row = chk.closest(".temple-row");
+          const nameEn = row.querySelector(".temple-name-en").textContent.split(" (")[0];
+          const time = row.querySelector(".visit-time-input").value;
+          details.push(`• ${nameEn} at ${formatVisitTime(time)}`);
+        });
+        
+        toast.innerHTML = `<strong>Saved ${savedCount} Temples successfully!</strong><br>${details.join("<br>")}`;
+      } else {
+        toast.innerHTML = "No temples selected. Itinerary updated. ℹ️";
+      }
+      
+      toast.classList.add("show");
+      setTimeout(() => {
+        toast.classList.remove("show");
+      }, 5000);
+
+      updateJourneyDetailsTable();
+    }
+
+    function saveSelectedHotels() {
+      const checkedStays = document.querySelectorAll("#staysContent .hotel-checkbox:checked");
+      const checkedDining = document.querySelectorAll("#diningContent .hotel-checkbox:checked");
+      const savedStaysCount = checkedStays.length;
+      const savedDiningCount = checkedDining.length;
+      
+      closeHotelsPopup();
+      
+      const toast = document.getElementById("toast");
+      toast.style.whiteSpace = "pre-line";
+      toast.style.lineHeight = "1.5";
+      
+      let details = [];
+      
+      if (savedStaysCount > 0) {
+        details.push("<strong>🏨 Stays Selected:</strong>");
+        checkedStays.forEach(chk => {
+          const row = chk.closest(".hotel-row");
+          const nameEn = row.querySelector(".temple-name-en").textContent;
+          const time = row.querySelector(".visit-time-input").value;
+          details.push(`• ${nameEn} (Check-in: ${formatVisitTime(time)})`);
+        });
+      }
+      
+      if (savedDiningCount > 0) {
+        if (details.length > 0) details.push(""); // spacer
+        details.push("<strong>🍽️ Dining Selected:</strong>");
+        checkedDining.forEach(chk => {
+          const row = chk.closest(".hotel-row");
+          const nameEn = row.querySelector(".temple-name-en").textContent;
+          const time = row.querySelector(".visit-time-input").value;
+          details.push(`• ${nameEn} (Dine: ${formatVisitTime(time)})`);
+        });
+      }
+      
+      if (savedStaysCount > 0 || savedDiningCount > 0) {
+        toast.innerHTML = `<strong>Saved Hotel Selections successfully!</strong><br>${details.join("<br>")}`;
+      } else {
+        toast.innerHTML = "No stays or restaurants selected. Itinerary updated. ℹ️";
+      }
+      
+      toast.classList.add("show");
+      setTimeout(() => {
+        toast.classList.remove("show");
+      }, 6000);
+
+      updateJourneyDetailsTable();
+    }
+
+    function saveSelectedPlaces() {
+      const checkedPlaces = document.querySelectorAll(".place-checkbox:checked");
+      const savedCount = checkedPlaces.length;
+      
+      closePlacesPopup();
+      
+      const toast = document.getElementById("toast");
+      toast.style.whiteSpace = "pre-line"; // Allow multiline display
+      toast.style.lineHeight = "1.5";
+      
+      if (savedCount > 0) {
+        let details = [];
+        checkedPlaces.forEach(chk => {
+          const row = chk.closest(".place-row");
+          const nameEn = row.querySelector(".temple-name-en").textContent;
+          const time = row.querySelector(".visit-time-input").value;
+          details.push(`• ${nameEn} at ${formatVisitTime(time)}`);
+        });
+        
+        toast.innerHTML = `<strong>Saved ${savedCount} Places successfully!</strong><br>${details.join("<br>")}`;
+      } else {
+        toast.innerHTML = "No places selected. Itinerary updated. ℹ️";
+      }
+      
+      toast.classList.add("show");
+      setTimeout(() => {
+        toast.classList.remove("show");
+      }, 5000);
+
+      updateJourneyDetailsTable();
+    }
+
+    function saveSelectedAshrams() {
+      const checkedAshrams = document.querySelectorAll(".ashram-checkbox:checked");
+      const savedCount = checkedAshrams.length;
+      
+      closeAshramsPopup();
+      
+      const toast = document.getElementById("toast");
+      toast.style.whiteSpace = "pre-line";
+      toast.style.lineHeight = "1.5";
+      
+      if (savedCount > 0) {
+        let details = [];
+        checkedAshrams.forEach(chk => {
+          const row = chk.closest(".ashram-row");
+          const nameEn = row.querySelector(".temple-name-en").textContent;
+          const time = row.querySelector(".visit-time-input").value;
+          details.push(`• ${nameEn} (Check-in: ${formatVisitTime(time)})`);
+        });
+        
+        toast.innerHTML = `<strong>Saved ${savedCount} Ashrams successfully!</strong><br>${details.join("<br>")}`;
+      } else {
+        toast.innerHTML = "No ashrams selected. Itinerary updated. ℹ️";
+      }
+      
+      toast.classList.add("show");
+      setTimeout(() => {
+        toast.classList.remove("show");
+      }, 5000);
+
+      updateJourneyDetailsTable();
+    }
+
+    // Toggle time input state based on checkbox state
+    function initCheckboxListeners() {
+      document.querySelectorAll(".temple-checkbox").forEach(chk => {
+        const row = chk.closest(".temple-row");
+        const timeInput = row.querySelector(".visit-time-input");
+        const timeContainer = row.querySelector(".visit-time-container");
+        
+        // Sync initial state
+        if (timeInput) {
+          timeInput.disabled = !chk.checked;
+          if (!chk.checked) {
+            timeContainer.classList.add("disabled");
+          } else {
+            timeContainer.classList.remove("disabled");
+          }
+        }
+        
+        // Listen to changes
+        chk.addEventListener("change", function() {
+          if (timeInput) {
+            timeInput.disabled = !this.checked;
+            if (this.checked) {
+              timeContainer.classList.remove("disabled");
+            } else {
+              timeContainer.classList.add("disabled");
+            }
+          }
+          updateJourneyDetailsTable();
+        });
+      });
+    }
+
+    function initHotelCheckboxListeners() {
+      document.querySelectorAll(".hotel-checkbox").forEach(chk => {
+        const row = chk.closest(".hotel-row");
+        const timeInput = row.querySelector(".visit-time-input");
+        const timeContainer = row.querySelector(".visit-time-container");
+        
+        if (timeInput) {
+          timeInput.disabled = !chk.checked;
+          if (!chk.checked) {
+            timeContainer.classList.add("disabled");
+          } else {
+            timeContainer.classList.remove("disabled");
+          }
+        }
+        
+        chk.addEventListener("change", function() {
+          if (timeInput) {
+            timeInput.disabled = !this.checked;
+            if (this.checked) {
+              timeContainer.classList.remove("disabled");
+            } else {
+              timeContainer.classList.add("disabled");
+            }
+          }
+          updateJourneyDetailsTable();
+        });
+      });
+    }
+
+    function initPlaceCheckboxListeners() {
+      document.querySelectorAll(".place-checkbox").forEach(chk => {
+        const row = chk.closest(".place-row");
+        const timeInput = row.querySelector(".visit-time-input");
+        const timeContainer = row.querySelector(".visit-time-container");
+        
+        if (timeInput) {
+          timeInput.disabled = !chk.checked;
+          if (!chk.checked) {
+            timeContainer.classList.add("disabled");
+          } else {
+            timeContainer.classList.remove("disabled");
+          }
+        }
+        
+        chk.addEventListener("change", function() {
+          if (timeInput) {
+            timeInput.disabled = !this.checked;
+            if (this.checked) {
+              timeContainer.classList.remove("disabled");
+            } else {
+              timeContainer.classList.add("disabled");
+            }
+          }
+          updateJourneyDetailsTable();
+        });
+      });
+    }
+
+    function initAshramCheckboxListeners() {
+      document.querySelectorAll(".ashram-checkbox").forEach(chk => {
+        const row = chk.closest(".ashram-row");
+        const timeInput = row.querySelector(".visit-time-input");
+        const timeContainer = row.querySelector(".visit-time-container");
+        
+        if (timeInput) {
+          timeInput.disabled = !chk.checked;
+          if (!chk.checked) {
+            timeContainer.classList.add("disabled");
+          } else {
+            timeContainer.classList.remove("disabled");
+          }
+        }
+        
+        chk.addEventListener("change", function() {
+          if (timeInput) {
+            timeInput.disabled = !this.checked;
+            if (this.checked) {
+              timeContainer.classList.remove("disabled");
+            } else {
+              timeContainer.classList.add("disabled");
+            }
+          }
+          updateJourneyDetailsTable();
+        });
+      });
+    }
+
+    // Listen to changes in time inputs to dynamically update the table
+    function initTimeInputListeners() {
+      document.querySelectorAll(".visit-time-input").forEach(input => {
+        input.addEventListener("change", function() {
+          updateJourneyDetailsTable();
+        });
+      });
+    }
+
+    // Dynamic dashboard table rebuilding logic
+    function updateJourneyDetailsTable() {
+      const journeyContent = document.getElementById("journeyContent");
+      if (!journeyContent) return;
+
+      const selectedItems = [];
+
+      try {
+        // 1. Gather Selected Temples
+        document.querySelectorAll(".temple-checkbox:checked").forEach(chk => {
+          const row = chk.closest(".temple-row");
+          const nameTaEl = row ? row.querySelector(".temple-name") : null;
+          const nameEnEl = row ? row.querySelector(".temple-name-en") : null;
+          const timeEl = row ? row.querySelector(".visit-time-input") : null;
+          selectedItems.push({
+            id: chk.id,
+            nameTa: nameTaEl ? nameTaEl.textContent : "Unknown Temple",
+            nameEn: nameEnEl ? nameEnEl.textContent : "",
+            time: formatVisitTime(timeEl ? timeEl.value : ""),
+            category: "Temple",
+            badgeClass: "badge-temple"
+          });
+        });
+
+        // 2. Gather Selected Stays
+        document.querySelectorAll("#staysContent .hotel-checkbox:checked").forEach(chk => {
+          const row = chk.closest(".hotel-row");
+          const nameTaEl = row ? row.querySelector(".temple-name") : null;
+          const nameEnEl = row ? row.querySelector(".temple-name-en") : null;
+          const timeEl = row ? row.querySelector(".visit-time-input") : null;
+          selectedItems.push({
+            id: chk.id,
+            nameTa: nameTaEl ? nameTaEl.textContent : "Unknown Stay",
+            nameEn: nameEnEl ? nameEnEl.textContent : "",
+            time: formatVisitTime(timeEl ? timeEl.value : ""),
+            category: "Stay",
+            badgeClass: "badge-stay"
+          });
+        });
+
+        // 3. Gather Selected Dining
+        document.querySelectorAll("#diningContent .hotel-checkbox:checked").forEach(chk => {
+          const row = chk.closest(".hotel-row");
+          const nameTaEl = row ? row.querySelector(".temple-name") : null;
+          const nameEnEl = row ? row.querySelector(".temple-name-en") : null;
+          const timeEl = row ? row.querySelector(".visit-time-input") : null;
+          selectedItems.push({
+            id: chk.id,
+            nameTa: nameTaEl ? nameTaEl.textContent : "Unknown Dining",
+            nameEn: nameEnEl ? nameEnEl.textContent : "",
+            time: formatVisitTime(timeEl ? timeEl.value : ""),
+            category: "Dining",
+            badgeClass: "badge-eat"
+          });
+        });
+
+        // 4. Gather Selected Places
+        document.querySelectorAll(".place-checkbox:checked").forEach(chk => {
+          const row = chk.closest(".place-row");
+          const nameTaEl = row ? row.querySelector(".temple-name") : null;
+          const nameEnEl = row ? row.querySelector(".temple-name-en") : null;
+          const timeEl = row ? row.querySelector(".visit-time-input") : null;
+          selectedItems.push({
+            id: chk.id,
+            nameTa: nameTaEl ? nameTaEl.textContent : "Unknown Place",
+            nameEn: nameEnEl ? nameEnEl.textContent : "",
+            time: formatVisitTime(timeEl ? timeEl.value : ""),
+            category: "Place",
+            badgeClass: "badge-place"
+          });
+        });
+
+        // 5. Gather Selected Ashrams
+        document.querySelectorAll(".ashram-checkbox:checked").forEach(chk => {
+          const row = chk.closest(".ashram-row");
+          const nameTaEl = row ? row.querySelector(".temple-name") : null;
+          const nameEnEl = row ? row.querySelector(".temple-name-en") : null;
+          const timeEl = row ? row.querySelector(".visit-time-input") : null;
+          selectedItems.push({
+            id: chk.id,
+            nameTa: nameTaEl ? nameTaEl.textContent : "Unknown Ashram",
+            nameEn: nameEnEl ? nameEnEl.textContent : "",
+            time: formatVisitTime(timeEl ? timeEl.value : ""),
+            category: "Ashram",
+            badgeClass: "badge-ashram"
+          });
+        });
+      } catch (err) {
+        console.error("Error building journey details:", err);
+      }
+
+      // Render Table or Empty State
+      if (selectedItems.length === 0) {
+        journeyContent.innerHTML = `
+          <div class="journey-empty-state">
+            <p class="empty-text">No items selected yet. Explore temples, hotels, and places to add them to your journey details!</p>
+          </div>
+        `;
+      } else {
+        let rowsHtml = "";
+        selectedItems.forEach(item => {
+          rowsHtml += `
+            <tr class="journey-row">
+              <td style="width: 15%;">
+                <span class="journey-badge ${item.badgeClass}">${item.category}</span>
+              </td>
+              <td style="width: 50%;">
+                <div class="item-title">${item.nameTa}</div>
+                <div class="item-subtitle">${item.nameEn}</div>
+              </td>
+              <td style="width: 25%;">
+                <span class="time-highlight">${item.time}</span>
+              </td>
+              <td style="width: 10%; text-align: center;">
+                <button class="remove-item-btn" onclick="removeJourneyItem('${item.id}')" title="Remove from itinerary">&times;</button>
+              </td>
+            </tr>
+          `;
+        });
+
+        journeyContent.innerHTML = `
+          <table class="journey-table">
+            <thead>
+              <tr>
+                <th>Category</th>
+                <th>Item Name</th>
+                <th>Preferred Timing</th>
+                <th style="text-align: center;">Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${rowsHtml}
+            </tbody>
+          </table>
+          <button class="export-pdf-btn" onclick="exportToPDF()">Export as PDF</button>
+        `;
+      }
+    }
+
+    function exportToPDF() {
+      // Collect all selected items
+      const selectedItems = [];
+
+      try {
+        document.querySelectorAll(".temple-checkbox:checked").forEach(chk => {
+          const row = chk.closest(".temple-row");
+          const nameTaEl = row ? row.querySelector(".temple-name") : null;
+          const nameEnEl = row ? row.querySelector(".temple-name-en") : null;
+          const timeEl = row ? row.querySelector(".visit-time-input") : null;
+          selectedItems.push({
+            nameTa: nameTaEl ? nameTaEl.textContent.trim() : "Unknown Temple",
+            nameEn: nameEnEl ? nameEnEl.textContent.trim() : "",
+            time: formatVisitTime(timeEl ? timeEl.value : ""),
+            category: "Temple"
+          });
+        });
+        document.querySelectorAll("#staysContent .hotel-checkbox:checked").forEach(chk => {
+          const row = chk.closest(".hotel-row");
+          const nameTaEl = row ? row.querySelector(".temple-name") : null;
+          const nameEnEl = row ? row.querySelector(".temple-name-en") : null;
+          const timeEl = row ? row.querySelector(".visit-time-input") : null;
+          selectedItems.push({
+            nameTa: nameTaEl ? nameTaEl.textContent.trim() : "Unknown Stay",
+            nameEn: nameEnEl ? nameEnEl.textContent.trim() : "",
+            time: formatVisitTime(timeEl ? timeEl.value : ""),
+            category: "Stay"
+          });
+        });
+        document.querySelectorAll("#diningContent .hotel-checkbox:checked").forEach(chk => {
+          const row = chk.closest(".hotel-row");
+          const nameTaEl = row ? row.querySelector(".temple-name") : null;
+          const nameEnEl = row ? row.querySelector(".temple-name-en") : null;
+          const timeEl = row ? row.querySelector(".visit-time-input") : null;
+          selectedItems.push({
+            nameTa: nameTaEl ? nameTaEl.textContent.trim() : "Unknown Dining",
+            nameEn: nameEnEl ? nameEnEl.textContent.trim() : "",
+            time: formatVisitTime(timeEl ? timeEl.value : ""),
+            category: "Dining"
+          });
+        });
+        document.querySelectorAll(".place-checkbox:checked").forEach(chk => {
+          const row = chk.closest(".place-row");
+          const nameTaEl = row ? row.querySelector(".temple-name") : null;
+          const nameEnEl = row ? row.querySelector(".temple-name-en") : null;
+          const timeEl = row ? row.querySelector(".visit-time-input") : null;
+          selectedItems.push({
+            nameTa: nameTaEl ? nameTaEl.textContent.trim() : "Unknown Place",
+            nameEn: nameEnEl ? nameEnEl.textContent.trim() : "",
+            time: formatVisitTime(timeEl ? timeEl.value : ""),
+            category: "Place"
+          });
+        });
+        document.querySelectorAll(".ashram-checkbox:checked").forEach(chk => {
+          const row = chk.closest(".ashram-row");
+          const nameTaEl = row ? row.querySelector(".temple-name") : null;
+          const nameEnEl = row ? row.querySelector(".temple-name-en") : null;
+          const timeEl = row ? row.querySelector(".visit-time-input") : null;
+          selectedItems.push({
+            nameTa: nameTaEl ? nameTaEl.textContent.trim() : "Unknown Ashram",
+            nameEn: nameEnEl ? nameEnEl.textContent.trim() : "",
+            time: formatVisitTime(timeEl ? timeEl.value : ""),
+            category: "Ashram"
+          });
+        });
+      } catch (err) {
+        console.error("Error collecting journey items:", err);
+      }
+
+      if (selectedItems.length === 0) {
+        alert("No items selected. Please select temples, hotels, or places first.");
+        return;
+      }
+
+      if (typeof window.jspdf === 'undefined') {
+        alert("PDF library not loaded. Please check your internet connection.");
+        return;
+      }
+
+      const { jsPDF } = window.jspdf;
+      const doc = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
+
+      const pageW = 210;
+      const pageH = 297;
+      const marginL = 15;
+      const marginR = 15;
+      const contentW = pageW - marginL - marginR;
+      let y = 0;
+
+      // ── HELPER: add new page if needed ───────────────────────────────────────
+      function checkPage(needed) {
+        if (y + needed > pageH - 20) {
+          addFooter();
+          doc.addPage();
+          y = 0;
+          addPageHeader();
+        }
+      }
+
+      // ── COLOUR PALETTE ───────────────────────────────────────────────────────
+      const C = {
+        saffron:   [220, 120,  20],
+        saffronL:  [245, 175,  80],
+        gold:      [212, 175,  55],
+        darkBg:    [ 18,  18,  24],
+        darkCard:  [ 28,  28,  38],
+        rowEven:   [ 38,  38,  52],
+        rowOdd:    [ 30,  30,  42],
+        white:     [255, 255, 255],
+        offWhite:  [235, 235, 235],
+        lightGray: [180, 180, 190],
+        midGray:   [120, 120, 135],
+        // badge colours
+        temple:  [[255, 120,  0], [255, 255, 255]],
+        stay:    [[ 20, 160, 100], [255, 255, 255]],
+        dining:  [[220,  60,  60], [255, 255, 255]],
+        place:   [[ 60, 130, 220], [255, 255, 255]],
+        ashram:  [[212, 175,  55], [ 30,  30,  30]]
+      };
+
+      function badgeColor(cat) {
+        switch(cat) {
+          case 'Temple': return C.temple;
+          case 'Stay':   return C.stay;
+          case 'Dining': return C.dining;
+          case 'Ashram': return C.ashram;
+          default:       return C.place;
+        }
+      }
+
+      function rgb(arr) { return { r: arr[0], g: arr[1], b: arr[2] }; }
+
+      // ── FULL-PAGE BACKGROUND ─────────────────────────────────────────────────
+      function fillPageBg() {
+        doc.setFillColor(...C.darkBg);
+        doc.rect(0, 0, pageW, pageH, 'F');
+      }
+
+      // ── DECORATIVE HEADER BAND ───────────────────────────────────────────────
+      function addCoverHeader() {
+        // gradient-like band via two overlapping rects
+        doc.setFillColor(...C.saffron);
+        doc.rect(0, 0, pageW, 52, 'F');
+        doc.setFillColor(...C.saffronL);
+        doc.rect(0, 0, pageW, 38, 'F');
+
+        // OM symbol area (golden circle)
+        doc.setFillColor(...C.gold);
+        doc.circle(pageW / 2, 22, 11, 'F');
+        doc.setTextColor(...C.darkBg);
+        doc.setFont('helvetica', 'bold');
+        doc.setFontSize(16);
+        doc.text("ॐ", pageW / 2, 26, { align: 'center' });
+
+        // Title
+        doc.setTextColor(...C.white);
+        doc.setFontSize(20);
+        doc.setFont('helvetica', 'bold');
+        doc.text("DIVINE JOURNEY ITINERARY", pageW / 2, 43, { align: 'center' });
+
+        // Tagline strip
+        doc.setFillColor(...C.darkCard);
+        doc.rect(0, 52, pageW, 12, 'F');
+        doc.setTextColor(...C.saffronL);
+        doc.setFontSize(9);
+        doc.setFont('helvetica', 'italic');
+        doc.text("Your Sacred Travel Plan — Palani Divine Travels", pageW / 2, 60, { align: 'center' });
+
+        y = 70;
+      }
+
+      // ── PAGE HEADER (pages 2+) ───────────────────────────────────────────────
+      function addPageHeader() {
+        fillPageBg();
+        doc.setFillColor(...C.saffron);
+        doc.rect(0, 0, pageW, 14, 'F');
+        doc.setTextColor(...C.white);
+        doc.setFont('helvetica', 'bold');
+        doc.setFontSize(9);
+        doc.text("DIVINE JOURNEY ITINERARY", marginL, 9);
+        doc.setFont('helvetica', 'normal');
+        doc.setFontSize(8);
+        doc.text("Palani Divine Travels", pageW - marginR, 9, { align: 'right' });
+        y = 20;
+      }
+
+      // ── FOOTER ───────────────────────────────────────────────────────────────
+      function addFooter() {
+        const totalPages = doc.internal.getNumberOfPages();
+        doc.setFillColor(...C.darkCard);
+        doc.rect(0, pageH - 14, pageW, 14, 'F');
+        doc.setTextColor(...C.midGray);
+        doc.setFont('helvetica', 'normal');
+        doc.setFontSize(7.5);
+        const today = new Date().toLocaleDateString('en-IN', { day: '2-digit', month: 'long', year: 'numeric' });
+        doc.text("Generated on: " + today + "  |  Palani Divine Travels  |  Confidential", marginL, pageH - 5.5);
+        doc.text("Page " + doc.internal.getCurrentPageInfo().pageNumber, pageW - marginR, pageH - 5.5, { align: 'right' });
+      }
+
+      // ═══════════════════════════════════════════════════════════════════════════
+      // BUILD PDF
+      // ═══════════════════════════════════════════════════════════════════════════
+
+      // Page 1 background
+      fillPageBg();
+      addCoverHeader();
+
+      // ── TRIP INFO BOX ─────────────────────────────────────────────────────────
+      const destination = "{{ destination }}";
+      const guests      = "{{ guests }}";
+      const printDate   = new Date().toLocaleDateString('en-IN', { weekday: 'long', day: '2-digit', month: 'long', year: 'numeric' });
+
+      doc.setFillColor(...C.darkCard);
+      doc.roundedRect(marginL, y, contentW, 28, 4, 4, 'F');
+
+      // left gold bar
+      doc.setFillColor(...C.gold);
+      doc.roundedRect(marginL, y, 4, 28, 2, 2, 'F');
+
+      doc.setTextColor(...C.saffronL);
+      doc.setFont('helvetica', 'bold');
+      doc.setFontSize(8.5);
+      doc.text("TRIP OVERVIEW", marginL + 10, y + 8);
+
+      doc.setTextColor(...C.offWhite);
+      doc.setFont('helvetica', 'normal');
+      doc.setFontSize(8.5);
+      doc.text("Destination :", marginL + 10, y + 16);
+      doc.setFont('helvetica', 'bold');
+      doc.text(destination, marginL + 38, y + 16);
+
+      doc.setFont('helvetica', 'normal');
+      doc.text("Guests :", marginL + 10, y + 23);
+      doc.setFont('helvetica', 'bold');
+      doc.text(guests + " Person(s)", marginL + 38, y + 23);
+
+      doc.setFont('helvetica', 'normal');
+      doc.setTextColor(...C.midGray);
+      doc.setFontSize(7.5);
+      doc.text("Date : " + printDate, pageW - marginR, y + 23, { align: 'right' });
+
+      y += 36;
+
+      // ── SUMMARY STAT BOXES ────────────────────────────────────────────────────
+      const cats = ['Temple', 'Stay', 'Dining', 'Place', 'Ashram'];
+      const catW = contentW / 5 - 2;
+      cats.forEach((cat, i) => {
+        const count = selectedItems.filter(it => it.category === cat).length;
+        const bx = marginL + i * (catW + 2.6);
+        const [bg, fg] = badgeColor(cat);
+        doc.setFillColor(...bg);
+        doc.roundedRect(bx, y, catW, 16, 3, 3, 'F');
+        doc.setTextColor(...fg);
+        doc.setFont('helvetica', 'bold');
+        doc.setFontSize(14);
+        doc.text(String(count), bx + catW / 2, y + 8.5, { align: 'center' });
+        doc.setFontSize(6.5);
+        doc.text(cat.toUpperCase(), bx + catW / 2, y + 14, { align: 'center' });
+      });
+      y += 24;
+
+      // ── SECTION DIVIDER ───────────────────────────────────────────────────────
+      doc.setFillColor(...C.saffron);
+      doc.rect(marginL, y, contentW, 0.8, 'F');
+      y += 5;
+
+      doc.setTextColor(...C.saffronL);
+      doc.setFont('helvetica', 'bold');
+      doc.setFontSize(10);
+      doc.text("SELECTED ITINERARY", marginL, y + 4);
+      y += 10;
+
+      // ── TABLE HEADER ─────────────────────────────────────────────────────────
+      const colX   = [marginL, marginL + 18, marginL + 48, marginL + 125];
+      const colW   = [16, 28, 75, contentW - 125];
+      const rowH   = 10;
+
+      doc.setFillColor(...C.saffron);
+      doc.roundedRect(marginL, y, contentW, rowH + 2, 2, 2, 'F');
+      doc.setTextColor(...C.white);
+      doc.setFont('helvetica', 'bold');
+      doc.setFontSize(8);
+      ['S.NO', 'CATEGORY', 'ITEM NAME', 'PREFERRED TIME'].forEach((h, i) => {
+        doc.text(h, colX[i] + 2, y + 7);
+      });
+      y += rowH + 2;
+
+      // ── TABLE ROWS ────────────────────────────────────────────────────────────
+      selectedItems.forEach((item, idx) => {
+        checkPage(rowH + 6);
+
+        const bgColor = idx % 2 === 0 ? C.rowEven : C.rowOdd;
+        doc.setFillColor(...bgColor);
+        doc.roundedRect(marginL, y, contentW, rowH + 6, 1.5, 1.5, 'F');
+
+        // S.No (first column)
+        doc.setTextColor(...C.saffronL);
+        doc.setFont('helvetica', 'bold');
+        doc.setFontSize(9);
+        doc.text(String(idx + 1).padStart(2, '0'), colX[0] + colW[0] / 2, y + 8, { align: 'center' });
+
+        // Badge pill (second column)
+        const [bBg, bFg] = badgeColor(item.category);
+        doc.setFillColor(...bBg);
+        doc.roundedRect(colX[1] + 1, y + 2.5, colW[1] - 2, rowH - 2, 2, 2, 'F');
+        doc.setTextColor(...bFg);
+        doc.setFont('helvetica', 'bold');
+        doc.setFontSize(6.5);
+        doc.text(item.category.toUpperCase(), colX[1] + (colW[1] / 2), y + 8, { align: 'center' });
+
+        // Name (third column) - English name primary for PDF readability
+        doc.setTextColor(...C.offWhite);
+        doc.setFont('helvetica', 'bold');
+        doc.setFontSize(8.5);
+        const nameToShow = item.nameEn || item.nameTa;
+        const nameLines = doc.splitTextToSize(nameToShow, colW[2] - 4);
+        doc.text(nameLines[0], colX[2] + 2, y + 6);
+
+        // Tamil subtitle
+        if (item.nameEn && item.nameTa) {
+          doc.setTextColor(...C.lightGray);
+          doc.setFont('helvetica', 'normal');
+          doc.setFontSize(6.5);
+          const tamilLines = doc.splitTextToSize(item.nameTa, colW[2] - 4);
+          doc.text(tamilLines[0], colX[2] + 2, y + 11);
+        }
+
+        // Time (fourth column)
+        doc.setTextColor(...C.gold);
+        doc.setFont('helvetica', 'bold');
+        doc.setFontSize(9);
+        doc.text(item.time || "\u2014", colX[3] + 2, y + 8);
+
+        // Bottom row separator
+        doc.setDrawColor(...C.darkBg);
+        doc.setLineWidth(0.3);
+        doc.line(marginL, y + rowH + 6, marginL + contentW, y + rowH + 6);
+
+        y += rowH + 7;
+      });
+
+      // ── CLOSING NOTE ─────────────────────────────────────────────────────────
+      y += 6;
+      checkPage(22);
+      doc.setFillColor(...C.darkCard);
+      doc.roundedRect(marginL, y, contentW, 20, 3, 3, 'F');
+      doc.setFillColor(...C.gold);
+      doc.roundedRect(marginL, y, 4, 20, 2, 2, 'F');
+      doc.setTextColor(...C.saffronL);
+      doc.setFont('helvetica', 'bold');
+      doc.setFontSize(8.5);
+      doc.text("NOTE", marginL + 9, y + 7);
+      doc.setTextColor(...C.lightGray);
+      doc.setFont('helvetica', 'normal');
+      doc.setFontSize(7.5);
+      doc.text("Temple timings may vary on festival days. Please verify before your visit.", marginL + 9, y + 13);
+      doc.text("Contact Palani Divine Travels for assistance.", marginL + 9, y + 18.5);
+      y += 26;
+
+      // Add footer to last page
+      addFooter();
+
+      // Save
+      doc.save("Divine_Journey_Itinerary.pdf");
+    }
+
+    // Interactive removal: unchecks element and triggers state update instantly
+    function removeJourneyItem(checkboxId) {
+      const chk = document.getElementById(checkboxId);
+      if (chk) {
+        chk.checked = false;
+        chk.dispatchEvent(new Event("change"));
+      }
+    }
+
+    // Initialize listeners on DOM load
+    document.addEventListener("DOMContentLoaded", function() {
+      initCheckboxListeners();
+      initHotelCheckboxListeners();
+      initPlaceCheckboxListeners();
+      initAshramCheckboxListeners();
+      initTimeInputListeners();
+      updateJourneyDetailsTable();
+    });
+
+    // Dismiss modal on clicking backdrop
+    window.addEventListener("click", function(event) {
+      const templesPopup = document.getElementById("templesPopup");
+      const hotelsPopup = document.getElementById("hotelsPopup");
+      const placesPopup = document.getElementById("placesPopup");
+      const ashramsPopup = document.getElementById("ashramsPopup");
+      if (event.target === templesPopup) {
+        closeTemplesPopup();
+      }
+      if (event.target === hotelsPopup) {
+        closeHotelsPopup();
+      }
+      if (event.target === placesPopup) {
+        closePlacesPopup();
+      }
+      if (event.target === ashramsPopup) {
+        closeAshramsPopup();
+      }
+    });
+  </script>
+
+</body>
+
+</html>
